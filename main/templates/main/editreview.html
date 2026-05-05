@@ -1,0 +1,896 @@
+{% extends 'main/base.html'  %}
+
+{% block content %}
+<style>
+    /* styles.css - Professional Black & White Theme */
+
+/* Global Reset & Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  background-color: #ffffff;
+  color: #000000;
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Dark Mode */
+body.dark-mode {
+  background-color: #1a1a1a;
+  color: #ffffff;
+}
+
+body.dark-mode a {
+  color: #ffffff;
+}
+
+body.dark-mode a:hover {
+  color: #cccccc;
+}
+
+body.dark-mode .navbar {
+  background-color: #1a1a1a !important;
+  background-image: linear-gradient(#333333, #1a1a1a);
+}
+
+body.dark-mode .navbar-dark .navbar-nav .nav-link {
+  color: #ffffff !important;
+}
+
+body.dark-mode .navbar-dark .navbar-nav .nav-link:hover {
+  color: #cccccc !important;
+}
+
+body.dark-mode .dropdown-menu {
+  background-color: #333333;
+}
+
+body.dark-mode .dropdown-item {
+  color: #ffffff;
+}
+
+body.dark-mode .dropdown-item:hover {
+  background-color: #444444;
+}
+
+body.dark-mode .card {
+  background-color: #2a2a2a;
+  box-shadow: 0 5px 15px rgba(255, 255, 255, 0.05);
+}
+
+body.dark-mode .card-text {
+  color: #cccccc;
+}
+
+body.dark-mode .form-control {
+  background-color: #333333;
+  color: #ffffff;
+  border-color: #555555;
+}
+
+body.dark-mode .form-control:focus {
+  border-color: #ffffff;
+}
+
+body.dark-mode .btn-primary {
+  background-color: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+body.dark-mode .btn-primary:hover {
+  background-color: #cccccc;
+  border-color: #cccccc;
+}
+
+body.dark-mode .hero {
+  background-color: #2a2a2a;
+}
+
+body.dark-mode .hero .lead {
+  color: #cccccc;
+}
+
+body.dark-mode footer {
+  background-color: #1a1a1a;
+}
+
+body.dark-mode footer .text-muted {
+  color: #cccccc !important;
+}
+
+body.dark-mode .edit-review-form {
+  color: #ffffff;
+}
+
+body.dark-mode .alert-danger {
+  background-color: #555555;
+  color: #ffffff;
+  border-color: #777777;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+p {
+  margin-bottom: 1rem;
+}
+
+a {
+  color: #000000;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+a:hover {
+  color: #555555;
+}
+
+/* Navigation Bar */
+.navbar {
+  background-color: #000000 !important;
+  background-image: linear-gradient(#414141, #000000);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+  color: #ffffff !important;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover {
+  color: #cccccc !important;
+}
+
+.dropdown-menu {
+  background-color: #ffffff;
+  border: none;
+  border-radius: 0;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.dropdown-item {
+  color: #000000;
+  font-weight: 500;
+  padding: 0.75rem 1.5rem;
+}
+
+.dropdown-item:hover {
+  background-color: #f5f5f5;
+}
+
+.dropdown-divider {
+  border-top: 1px solid #eeeeee;
+}
+
+/* Buttons */
+.btn {
+  border-radius: 0;
+  font-weight: 500;
+  padding: 0.5rem 1.25rem;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background-color: #000000;
+  border-color: #000000;
+}
+
+.btn-primary:hover {
+  background-color: #333333;
+  border-color: #333333;
+}
+
+.btn-lg {
+  padding: 0.75rem 1.5rem;
+  font-size: 1.25rem;
+}
+
+/* Dark Mode Toggle Button */
+#dark-mode-toggle {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+#dark-mode-toggle:hover {
+  transform: scale(1.1);
+}
+
+/* Search Form */
+.form-control {
+  border-radius: 0;
+  padding: 0.75rem;
+  border: 1px solid #cccccc;
+}
+
+.form-control:focus {
+  box-shadow: none;
+  border-color: #000000;
+}
+
+/* Card Styling for Books */
+.card {
+  border: none;
+  border-radius: 0;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+/* Content Containers */
+.container {
+  padding: 2rem 15px;
+}
+
+/* Hero Section */
+.hero {
+  background-color: #f8f8f8;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.hero .lead {
+  color: #555555;
+}
+
+/* Edit Review Form */
+.edit-review-form {
+  max-width: 600px;
+  margin: 0 auto;
+  color: #000000;
+}
+
+.edit-review-form p {
+  margin-bottom: 1.5rem;
+}
+
+.edit-review-form label {
+  font-weight: 500;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.edit-review-form input[type="text"],
+.edit-review-form input[type="number"],
+.edit-review-form textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #cccccc;
+  border-radius: 0;
+  transition: border-color 0.3s ease;
+}
+
+.edit-review-form input[type="text"]:focus,
+.edit-review-form input[type="number"]:focus,
+.edit-review-form textarea:focus {
+  border-color: #000000;
+  outline: none;
+}
+
+/* Alert Messages */
+.alert {
+  border-radius: 0;
+  margin-bottom: 1.5rem;
+}
+
+.alert-danger {
+  background-color: #555555;
+  color: #ffffff;
+  border-color: #777777;
+}
+
+/* Forms */
+form {
+  margin: 2rem auto;
+  max-width: 800px;
+}
+
+.form-group label {
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+/* Book Layout */
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+/* Single Book Display */
+.book-detail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.book-detail-image {
+  flex: 0 0 300px;
+}
+
+.book-detail-info {
+  flex: 1 1 500px;
+}
+
+/* Reviews Section */
+.review-section {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid #eeeeee;
+}
+
+.review {
+  background-color: #f8f8f8;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-left: 3px solid #000000;
+}
+
+.review-author {
+  font-weight: 600;
+  margin-top: 1rem;
+  text-align: right;
+}
+
+/* Pagination */
+.pagination {
+  margin: 2rem 0;
+  justify-content: center;
+}
+
+.page-item.active .page-link {
+  background-color: #000000;
+  border-color: #000000;
+}
+
+.page-link {
+  color: #000000;
+}
+
+.page-link:hover {
+  color: #555555;
+}
+
+/* Footer */
+footer {
+  background-color: #000000;
+  color: #ffffff;
+  padding: 3rem 0;
+  margin-top: 3rem;
+}
+
+footer a {
+  color: #ffffff;
+}
+
+footer a:hover {
+  color: #cccccc;
+  text-decoration: none;
+}
+
+footer h5 {
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+footer .text-muted {
+  color: #cccccc !important;
+}
+
+.social-icons {
+  margin-top: 1rem;
+}
+
+.social-icon {
+  font-size: 1.5rem;
+  margin-right: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.social-icon:hover {
+  transform: scale(1.1);
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 2rem;
+}
+
+thead {
+  border-bottom: 2px solid #000000;
+}
+
+th, td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #eeeeee;
+}
+
+th {
+  font-weight: 600;
+}
+
+/* Badges */
+.badge {
+  border-radius: 0;
+  padding: 0.5rem 0.75rem;
+  font-weight: 500;
+}
+
+.badge-dark {
+  background-color: #000000;
+}
+
+/* Book Rating */
+.book-rating {
+  margin-bottom: 1rem;
+}
+
+.book-rating i {
+  color: #000000;
+  margin-right: 2px;
+}
+
+/* Back to Top Button */
+#back-to-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 0;
+  background-color: #000;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  z-index: 1000;
+  font-size: 18px;
+  transition: opacity 0.3s ease;
+  opacity: 0.7;
+}
+
+#back-to-top:hover {
+  opacity: 1;
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+  .book-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+  
+  .hero {
+    padding: 3rem 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .book-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .hero {
+    padding: 2rem 1rem;
+  }
+
+  .hero .display-4 {
+    font-size: 2rem;
+  }
+
+  .social-icon {
+    font-size: 1.2rem;
+    margin-right: 0.75rem;
+  }
+
+  .edit-review-form {
+    max-width: 100%;
+  }
+
+  .btn-lg {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+body.dark-mode ::-webkit-scrollbar-track {
+  background: #333333;
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb {
+  background: #cccccc;
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb:hover {
+  background: #ffffff;
+}
+
+/* Login/Register Forms */
+.auth-form {
+  max-width: 450px;
+  margin: 3rem auto;
+  padding: 2rem;
+  border: 1px solid #eeeeee;
+  background-color: #ffffff;
+}
+
+.auth-form h2 {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+/* Book Actions */
+.book-actions {
+  margin-top: 1.5rem;
+}
+
+.book-actions .btn {
+  margin-right: 0.5rem;
+}
+</style>
+<!-- Hero Section for Edit Review Page -->
+<section class="hero text-center py-5">
+  <div class="container">
+    <h1 class="display-4 font-weight-bold">Edit Your Review</h1>
+    <p class="lead text-muted">Update your thoughts on this book</p>
+  </div>
+</section>
+
+<!-- Main Content Section -->
+<section class="container py-5">
+  <div class="card shadow-lg">
+    <div class="card-body">
+      <center>
+        <form action="" method="POST" class="edit-review-form">
+          {% csrf_token %}
+          {{ form.as_p }}
+          {% if error %}
+            <div class="alert alert-danger" role="alert">
+              <strong>{{ error }}</strong>
+            </div>
+          {% endif %}
+          <input type="submit" value="Save Changes" class="btn btn-primary btn-lg">
+        </form>
+      </center>
+    </div>
+  </div>
+</section>
+<script>
+    // scripts.js - Professional JavaScript for Book Reviews Site
+
+document.addEventListener('DOMContentLoaded', function() {
+  // Initialize components
+  initializeNavbar();
+  initializeBookCards();
+  initializeSearch();
+  initializeRatings();
+  addBackToTop();
+  initializeDarkMode();
+  initializeEditReviewForm();
+  
+  // Add smooth scrolling to all links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        window.scrollTo({
+          top: target.offsetTop - 70,
+          behavior: 'smooth'
+        });
+      }
+    });
+  });
+});
+
+// Navbar scroll effect
+function initializeNavbar() {
+  const navbar = document.querySelector('.navbar');
+  
+  if (!navbar) return;
+  
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 50) {
+      navbar.classList.add('navbar-scrolled');
+      navbar.style.padding = '0.5rem 1rem';
+    } else {
+      navbar.classList.remove('navbar-scrolled');
+      navbar.style.padding = '1rem';
+    }
+  });
+}
+
+// Book card animations and effects
+function initializeBookCards() {
+  const bookCards = document.querySelectorAll('.card');
+  
+  if (bookCards.length === 0) return;
+  
+  // Fade in book cards on page load
+  bookCards.forEach((card, index) => {
+    // Set initial state
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    
+    // Animate in with staggered timing
+    setTimeout(() => {
+      card.style.opacity = '1';
+      card.style.transform = 'translateY(0)';
+    }, index * 100);
+  });
+  
+  // Add loading state to book images
+  document.querySelectorAll('.card-img-top').forEach(img => {
+    img.addEventListener('load', function() {
+      this.classList.add('img-loaded');
+    });
+    
+    if (img.complete) {
+      img.classList.add('img-loaded');
+    }
+  });
+}
+
+// Enhanced search functionality
+function initializeSearch() {
+  const searchForm = document.querySelector('form.my-2');
+  const searchInput = document.querySelector('input[name="title"]');
+  
+  if (!searchForm || !searchInput) return;
+  
+  // Clear search on ESC key
+  searchInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      this.value = '';
+      this.blur();
+    }
+  });
+  
+  // Add search loading indicator
+  searchForm.addEventListener('submit', function() {
+    const btn = this.querySelector('button[type="submit"]');
+    const originalText = btn.innerHTML;
+    
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span> Searching...';
+    btn.disabled = true;
+    
+    // Restore button after 2 seconds if page hasn't reloaded
+    setTimeout(() => {
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+    }, 2000);
+  });
+}
+
+// Rating system functionality
+function initializeRatings() {
+  const ratingElements = document.querySelectorAll('.rating-input');
+  
+  if (ratingElements.length === 0) return;
+  
+  ratingElements.forEach(rating => {
+    const stars = rating.querySelectorAll('.star');
+    const ratingInput = rating.querySelector('input[type="hidden"]');
+    
+    stars.forEach((star, index) => {
+      // Hover effect
+      star.addEventListener('mouseover', function() {
+        for (let i = 0; i <= index; i++) {
+          stars[i].classList.add('hover');
+        }
+      });
+      
+      star.addEventListener('mouseout', function() {
+        stars.forEach(s => s.classList.remove('hover'));
+      });
+      
+      // Click to set rating
+      star.addEventListener('click', function() {
+        const value = index + 1;
+        ratingInput.value = value;
+        
+        stars.forEach((s, i) => {
+          if (i < value) {
+            s.classList.add('active');
+          } else {
+            s.classList.remove('active');
+          }
+        });
+      });
+    });
+  });
+}
+
+// Form validation
+function validateForm(formId) {
+  const form = document.getElementById(formId);
+  
+  if (!form) return true;
+  
+  let isValid = true;
+  const requiredFields = form.querySelectorAll('[required]');
+  
+  requiredFields.forEach(field => {
+    if (!field.value.trim()) {
+      field.classList.add('is-invalid');
+      isValid = false;
+    } else {
+      field.classList.remove('is-invalid');
+    }
+  });
+  
+  return isValid;
+}
+
+// Add back to top button
+function addBackToTop() {
+  const btn = document.createElement('button');
+  btn.innerHTML = '↑';
+  btn.id = 'back-to-top';
+  btn.style.position = 'fixed';
+  btn.style.bottom = '20px';
+  btn.style.right = '20px';
+  btn.style.display = 'none';
+  btn.style.width = '40px';
+  btn.style.height = '40px';
+  btn.style.borderRadius = '0';
+  btn.style.backgroundColor = '#000';
+  btn.style.color = '#fff';
+  btn.style.border = 'none';
+  btn.style.cursor = 'pointer';
+  btn.style.zIndex = '1000';
+  btn.style.fontSize = '18px';
+  btn.style.transition = 'opacity 0.3s ease';
+  btn.style.opacity = '0.7';
+  
+  btn.addEventListener('mouseover', function() {
+    this.style.opacity = '1';
+  });
+  
+  btn.addEventListener('mouseout', function() {
+    this.style.opacity = '0.7';
+  });
+  
+  document.body.appendChild(btn);
+  
+  btn.addEventListener('click', function() {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+  
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 300) {
+      btn.style.display = 'block';
+    } else {
+      btn.style.display = 'none';
+    }
+  });
+}
+
+// Dark mode toggle
+function initializeDarkMode() {
+  const toggleButton = document.getElementById('dark-mode-toggle');
+  const body = document.body;
+  const icon = toggleButton.querySelector('i');
+  
+  // Check if dark mode preference is saved
+  if (localStorage.getItem('darkMode') === 'enabled') {
+    body.classList.add('dark-mode');
+    icon.classList.remove('fa-moon');
+    icon.classList.add('fa-sun');
+  }
+
+  toggleButton.addEventListener('click', function() {
+    body.classList.toggle('dark-mode');
+    if (body.classList.contains('dark-mode')) {
+      localStorage.setItem('darkMode', 'enabled');
+      icon.classList.remove('fa-moon');
+      icon.classList.add('fa-sun');
+    } else {
+      localStorage.setItem('darkMode', 'disabled');
+      icon.classList.remove('fa-sun');
+      icon.classList.add('fa-moon');
+    }
+  });
+}
+
+// Edit Review form enhancements
+function initializeEditReviewForm() {
+  const form = document.querySelector('.edit-review-form');
+  if (!form) return;
+
+  // Add animation to form on load
+  form.style.opacity = '0';
+  form.style.transform = 'translateY(20px)';
+  form.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  setTimeout(() => {
+    form.style.opacity = '1';
+    form.style.transform = 'translateY(0)';
+  }, 100);
+
+  // Add submit button loading state
+  form.addEventListener('submit', function(e) {
+    const submitButton = form.querySelector('input[type="submit"]');
+    const originalText = submitButton.value;
+    
+    submitButton.value = 'Saving...';
+    submitButton.disabled = true;
+    
+    // Restore button after 2 seconds if page hasn't reloaded
+    setTimeout(() => {
+      submitButton.value = originalText;
+      submitButton.disabled = false;
+    }, 2000);
+  });
+
+  // Add animation to alert if present
+  const alert = document.querySelector('.alert-danger');
+  if (alert) {
+    alert.style.opacity = '0';
+    alert.style.transform = 'translateY(20px)';
+    alert.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    setTimeout(() => {
+      alert.style.opacity = '1';
+      alert.style.transform = 'translateY(0)';
+    }, 200);
+  }
+}
+</script>
+
+<!-- Back to Top Button (Added via JavaScript) -->
+
+{% endblock %}

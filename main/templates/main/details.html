@@ -1,0 +1,958 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+<style>
+  .content-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    margin-bottom: 2rem;
+  }
+  
+  .left-content {
+    flex: 0 0 30%;
+    position: sticky;
+    top: 20px;
+  }
+  
+  .right-content {
+    flex: 0 0 65%;
+    text-align: left;
+  }
+  
+  /* Responsive adjustments for the left-right layout */
+  @media (max-width: 992px) {
+    .content-container {
+      flex-direction: column;
+    }
+    
+    .left-content, .right-content {
+      flex: 0 0 100%;
+      width: 100%;
+    }
+    
+    .left-content {
+      margin-bottom: 2rem;
+      position: relative;
+      top: 0;
+    }
+  }
+  
+  /* Book content alignment */
+  .book-details {
+    text-align: left;
+  }
+  
+  .book-details .book-title {
+    text-align: left;
+    margin-bottom: 0.5rem;
+  }
+  
+  .book-details .book-rating {
+    justify-content: flex-start;
+    margin: 1rem 0;
+  }
+  
+  /* Action links container */
+  .action-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 1.5rem;
+  }
+  
+  /* Review section alignment */
+  .review-section {
+    padding: 0 1rem;
+  }
+  
+  .review .card-body {
+    padding: 1.5rem;
+  }
+  
+  .review-author-section {
+    border-right: 1px solid var(--border-color);
+  }
+  
+  @media (max-width: 768px) {
+    .review-author-section {
+      border-right: none;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+  }
+  
+  /* Card width adjustment */
+  .card {
+    width: 100% !important;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  /* Global Styles */
+  :root {
+    --primary-color: #4a90e2;
+    --secondary-color: #f8f9fa;
+    --accent-color: #ff6b6b;
+    --text-color: #333;
+    --text-muted: #6c757d;
+    --border-color: #dee2e6;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  }
+  
+  body {
+    font-family: 'Nunito', 'Segoe UI', Roboto, sans-serif;
+    color: var(--text-color);
+    background-color: #f8f9fa;
+    line-height: 1.6;
+  }
+  
+  .container {
+    max-width: 12000px;
+    margin: 0 auto;
+  }
+  
+  /* Hero Section */
+  .hero {
+    background: linear-gradient(135deg,rgb(255, 255, 255) 0%, #764ba2 100%);
+    color: white;
+    padding: 3rem 0;
+    margin-bottom: 2rem;
+  }
+  
+  .hero h1 {
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1rem;
+  }
+  
+  .hero .lead {
+    font-size: 1.25rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  
+  /* Card Styles */
+  .card {
+    width:1100px;
+    border: none;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+  }
+  
+  .card-body {
+    padding: 2rem;
+  }
+  
+  /* Book Details */
+  .book-image {
+    width: 100%;
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease;
+  }
+  
+  .book-image:hover {
+    transform: scale(1.02);
+  }
+  
+  .book-title {
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 1rem;
+  }
+  
+  .book-title:first-of-type {
+    font-size: 2.5rem;
+  }
+  
+  .book-rating {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 1.5rem 0;
+  }
+  
+  .book-rating h4 {
+    color: #f39c12;
+    font-weight: 600;
+  }
+  
+  .book-description {
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    text-align: left;
+    padding: 1rem;
+    background-color: #f8f9fa;
+    border-radius: 0.5rem;
+    border-left: 4px solid var(--primary-color);
+  }
+  
+  .book-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  
+  /* Buttons */
+  .btn {
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.875rem;
+  }
+  
+  .btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+  }
+  
+  .btn-primary:hover {
+    background-color: #3a7bc8;
+    border-color: #3a7bc8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+  
+  .btn-danger {
+    background-color: var(--danger-color);
+    border-color: var(--danger-color);
+  }
+  
+  .btn-danger:hover {
+    background-color: #c82333;
+    border-color: #c82333;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+  
+  .btn-block {
+    display: block;
+    width: 100%;
+  }
+  
+  .btn-sm {
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+  }
+  
+  /* Form Styles */
+  .form-control {
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(74, 144, 226, 0.25);
+  }
+  
+  textarea.form-control {
+    min-height: 120px;
+    resize: vertical;
+  }
+  
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+  
+  label {
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  
+  /* Reviews Section */
+  .review-title {
+    font-weight: 700;
+    margin-bottom: 2rem;
+    position: relative;
+    padding-bottom: 1rem;
+  }
+  
+  .review-title:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    border-radius: 2px;
+  }
+  
+  .review {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-left: 4px solid var(--primary-color);
+  }
+  
+  .review:hover {
+    transform: translateX(5px);
+  }
+  
+  .review-author {
+    font-weight: 700;
+    color: var(--primary-color);
+  }
+  
+  .review-rating {
+    color: #f39c12;
+    font-weight: 600;
+  }
+  
+  .review-comment {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+  
+  .review-actions {
+    display: flex;
+    gap: 5px;
+  }
+  
+  /* Links */
+  a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  
+  a:hover {
+    color: #3a7bc8;
+    text-decoration: none;
+  }
+  
+  /* Read Now Link */
+  a[href$=".pdf"] {
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    background-color: var(--success-color);
+    color: white;
+    border-radius: 50px;
+    font-weight: 600;
+    margin: 1rem 0;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  }
+  
+  a[href$=".pdf"]:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .card-body {
+      padding: 1.5rem;
+    }
+    
+    .book-title:first-of-type {
+      font-size: 2rem;
+    }
+    
+    .book-actions {
+      flex-direction: column;
+    }
+    
+    .btn {
+      margin-bottom: 0.5rem;
+    }
+  }
+  
+  /* Star Rating Visualization */
+  .stars-container {
+    display: inline-block;
+    color: #f8f9fa;
+    position: relative;
+    font-size: 1.5rem;
+    margin-left: 1rem;
+  }
+  
+  .stars-container:before {
+    content: '★★★★★';
+    color: #e0e0e0;
+  }
+  
+  .stars-filled {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: #f39c12;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  
+  /* Animations */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .card {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+  
+  .review {
+    animation: fadeIn 0.6s ease-out forwards;
+    animation-delay: calc(var(--animation-order) * 0.1s);
+    opacity: 0;
+  }
+  .hello{
+    gap: 30px;
+    display: flex;
+  }
+  .book-image{
+    width: 300px;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease;
+  }
+</style>
+
+<!-- Hero Section for Book Detail Page -->
+<!-- Main Content Section -->
+<section class="container py-5">
+  <div class="card shadow-lg mb-4">
+    <div class="card-body">
+      <div class="content-container">
+        <!-- Left Content (Image) -->
+        <div class="left-content">
+          {% if movie.image %}
+              <img src="{{ movie.image.url }}" alt="{{ movie.name }}" class="book-image">
+          {% else %}
+              <img src="https://via.placeholder.com/400x600?text=No+Image" alt="No Image" class="book-image">
+          {% endif %}
+          
+          <div class="action-links">
+            {% if movie.pdf_file %}
+              <a href="{{ movie.pdf_file.url }}" class="btn btn-success" target="_blank">Read PDF</a>
+            {% endif %}
+            {% if movie.amazon_link %}
+              <a href="{{ movie.amazon_link }}" class="btn btn-primary" target="_blank">Buy on Amazon</a>
+            {% endif %}
+            {% if movie.audiobook_link %}
+              <a href="{{ movie.audiobook_link }}" class="btn btn-info" target="_blank">Audiobook</a>
+            {% endif %}
+          </div>
+        </div>
+        
+        <!-- Right Content (Details) -->
+        <div class="right-content">
+          <div class="book-details">
+            <h2 class="book-title">{{ movie.name }}</h2>
+            <h3 class="book-author">By {{ movie.author }}</h3>
+            
+            <!-- Book Metadata -->
+            <div class="book-metadata">
+              {% if movie.imdb %}
+                <p><strong>ISBN:</strong> {{ movie.imdb }}</p>
+              {% endif %}
+              {% if movie.publisher %}
+                <p><strong>Publisher:</strong> {{ movie.publisher }}</p>
+              {% endif %}
+              {% if movie.publication_date %}
+                <p><strong>Published:</strong> {{ movie.publication_date|date:"F j, Y" }}</p>
+              {% endif %}
+              {% if movie.language %}
+                <p><strong>Language:</strong> {{ movie.language }}</p>
+              {% endif %}
+              {% if movie.pages %}
+                <p><strong>Pages:</strong> {{ movie.pages }}</p>
+              {% endif %}
+              {% if movie.genres %}
+                <p><strong>Genres:</strong> {{ movie.genres }}</p>
+              {% endif %}
+            </div>
+
+            <div class="book-rating my-3">
+              <h4>Average Rating: {{ average }} / 10</h4>
+            </div>
+            
+            {% if movie.description %}
+              <div class="book-description">
+                <h5>Description:</h5>
+                <p>{{ movie.description }}</p>
+              </div>
+            {% endif %}
+            
+            <div class="book-actions mt-4">
+              {% if request.user.is_authenticated %}
+                {% if request.user.is_superuser %}
+                  <a href="{% url 'main:edit_movies' movie.id %}" class="btn btn-primary mr-2">Edit Book</a>
+                  <a href="{% url 'main:delete_movie' movie.id %}" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this book?');">Delete Book</a>
+                {% endif %}
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Review Section -->
+  <div class="card shadow-lg mb-4">
+    <div class="card-body">
+      <h3 class="text-center">Add Review</h3>
+      <form action="{% url 'main:add_review' movie.id %}" method="POST" class="add-review-form">
+        {% csrf_token %}
+        <div class="form-group">
+          <textarea name="comment" id="comment" cols="30" rows="5" class="form-control" placeholder="Write your review here" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="rating">Rating (0-10):</label>
+          <input type="number" name="rating" id="rating" class="form-control" min="0" max="10" step="0.1" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Submit Review</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reviews Section -->
+  <div class="card shadow-lg">
+    <div class="card-body">
+      <h3 class="text-center review-title">Reviews</h3>
+      <div class="review-section">
+        {% for review in reviews %}
+          <div class="review card mb-3">
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-3 review-author-section">
+                  <h5 class="review-author">{{ review.user.username }}</h5>
+                  <h5 class="review-rating">Rating: {{ review.rating }}/10</h5>
+                  <small class="text-muted">{{ review.created_at|date:"M j, Y" }}</small>
+                  {% if request.user == review.user %}
+                    <div class="review-actions mt-2">
+                      <a href="{% url 'main:edit_review' movie.id review.id %}" class="btn btn-primary btn-sm mr-2">Edit</a>
+                      <a href="{% url 'main:delete_review' movie.id review.id %}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this review?');">Delete</a>
+                    </div>
+                  {% endif %}
+                </div>
+                <div class="col-md-9">
+                  <p class="review-comment">{{ review.comment }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% empty %}
+          <div class="text-center py-3">
+            <p>No reviews yet. Be the first to review this book!</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section><script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Initialize animations for staggered entry
+    initializeAnimations();
+    
+    // Add star rating visualization
+    renderStarRatings();
+    
+    // Add interactivity to the rating input
+    setupRatingInput();
+    
+    // Add form validation
+    setupFormValidation();
+    
+    // Add smooth scrolling for anchor links
+    setupSmoothScrolling();
+    
+    // Add image zoom functionality
+    setupImageZoom();
+    
+    // Add character counter for review text
+    setupCharacterCounter();
+});
+
+// Initialize animations with staggered entry
+function initializeAnimations() {
+    // Set animation order for reviews
+    const reviews = document.querySelectorAll('.review');
+    reviews.forEach((review, index) => {
+        review.style.setProperty('--animation-order', index);
+    });
+    
+    // Add fade-in animations for main elements
+    const animatedElements = document.querySelectorAll('.card, .hero');
+    animatedElements.forEach((element, index) => {
+        element.style.animationDelay = `${index * 0.1}s`;
+    });
+}
+
+// Render star ratings based on numerical values
+function renderStarRatings() {
+    // Get all rating elements
+    const ratingElements = document.querySelectorAll('.book-rating h4, .review-rating');
+    
+    ratingElements.forEach(element => {
+        const text = element.textContent;
+        const ratingMatch = text.match(/Rating:?\s*(\d+(\.\d+)?)/i);
+        
+        if (ratingMatch) {
+            const ratingValue = parseFloat(ratingMatch[1]);
+            const outOf = text.includes('/') ? parseFloat(text.split('/')[1]) : 10;
+            const percentage = (ratingValue / outOf) * 100;
+            
+            // Create star rating visualization
+            const starsContainer = document.createElement('div');
+            starsContainer.className = 'stars-container';
+            
+            const starsFilled = document.createElement('div');
+            starsFilled.className = 'stars-filled';
+            starsFilled.textContent = '★★★★★';
+            starsFilled.style.width = `${percentage}%`;
+            
+            starsContainer.appendChild(starsFilled);
+            element.appendChild(starsContainer);
+        }
+    });
+}
+
+// Setup interactive rating input
+function setupRatingInput() {
+    const ratingInput = document.getElementById('rating');
+    if (!ratingInput) return;
+    
+    // Create visual star rating selector
+    const ratingContainer = document.createElement('div');
+    ratingContainer.className = 'visual-rating-container';
+    ratingContainer.innerHTML = `
+        <div class="star-rating">
+            <span class="star" data-value="2">★</span>
+            <span class="star" data-value="4">★</span>
+            <span class="star" data-value="6">★</span>
+            <span class="star" data-value="8">★</span>
+            <span class="star" data-value="10">★</span>
+        </div>
+        <div class="rating-value">0</div>
+    `;
+    
+    ratingInput.parentNode.insertBefore(ratingContainer, ratingInput);
+    ratingInput.style.display = 'none';
+    
+    const ratingValue = ratingContainer.querySelector('.rating-value');
+    const stars = ratingContainer.querySelectorAll('.star');
+    
+    // Add interactivity to stars
+    stars.forEach(star => {
+        // Hover effect
+        star.addEventListener('mouseover', function() {
+            const value = parseInt(this.getAttribute('data-value'));
+            updateStars(stars, value);
+            ratingValue.textContent = value;
+        });
+        
+        // Click to set rating
+        star.addEventListener('click', function() {
+            const value = parseInt(this.getAttribute('data-value'));
+            ratingInput.value = value;
+            
+            // Save selected value
+            ratingContainer.setAttribute('data-selected', value);
+        });
+    });
+    
+    // Mouse leave container - reset to selected or 0
+    ratingContainer.addEventListener('mouseleave', function() {
+        const selected = parseInt(this.getAttribute('data-selected') || 0);
+        updateStars(stars, selected);
+        ratingValue.textContent = selected;
+    });
+    
+    // Helper function to update stars visual state
+    function updateStars(stars, value) {
+        stars.forEach(star => {
+            const starValue = parseInt(star.getAttribute('data-value'));
+            if (starValue <= value) {
+                star.classList.add('active');
+            } else {
+                star.classList.remove('active');
+            }
+        });
+    }
+    
+    // Add necessary styles
+    const style = document.createElement('style');
+    style.textContent = `
+        .visual-rating-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .star-rating {
+            display: flex;
+            gap: 0.5rem;
+            margin-right: 1rem;
+        }
+        .star {
+            font-size: 2rem;
+            cursor: pointer;
+            color: #e0e0e0;
+            transition: color 0.2s;
+        }
+        .star:hover, .star.active {
+            color: #f39c12;
+        }
+        .rating-value {
+            font-weight: bold;
+            min-width: 2rem;
+        }
+    `;
+    document.head.appendChild(style);
+}
+
+// Setup form validation
+function setupFormValidation() {
+    const reviewForm = document.querySelector('.add-review-form');
+    if (!reviewForm) return;
+    
+    reviewForm.addEventListener('submit', function(e) {
+        const commentTextarea = document.getElementById('comment');
+        const ratingInput = document.getElementById('rating');
+        
+        let isValid = true;
+        
+        // Validate comment
+        if (!commentTextarea.value.trim()) {
+            highlightError(commentTextarea, 'Please write a review');
+            isValid = false;
+        } else {
+            removeError(commentTextarea);
+        }
+        
+        // Validate rating
+        if (!ratingInput.value || isNaN(parseInt(ratingInput.value))) {
+            const ratingContainer = document.querySelector('.visual-rating-container');
+            highlightError(ratingContainer, 'Please select a rating');
+            isValid = false;
+        } else {
+            const ratingContainer = document.querySelector('.visual-rating-container');
+            removeError(ratingContainer);
+        }
+        
+        if (!isValid) {
+            e.preventDefault();
+        }
+    });
+    
+    function highlightError(element, message) {
+        element.classList.add('is-invalid');
+        
+        // Create or update error message
+        let errorMessage = element.nextElementSibling;
+        if (!errorMessage || !errorMessage.classList.contains('invalid-feedback')) {
+            errorMessage = document.createElement('div');
+            errorMessage.className = 'invalid-feedback';
+            element.parentNode.insertBefore(errorMessage, element.nextSibling);
+        }
+        errorMessage.textContent = message;
+    }
+    
+    function removeError(element) {
+        element.classList.remove('is-invalid');
+        
+        const errorMessage = element.nextElementSibling;
+        if (errorMessage && errorMessage.classList.contains('invalid-feedback')) {
+            errorMessage.remove();
+        }
+    }
+    
+    // Add necessary styles
+    const style = document.createElement('style');
+    style.textContent = `
+        .is-invalid {
+            border-color: #dc3545 !important;
+            box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25) !important;
+        }
+        .invalid-feedback {
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+    `;
+    document.head.appendChild(style);
+}
+
+// Setup smooth scrolling for anchor links
+function setupSmoothScrolling() {
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                e.preventDefault();
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+}
+
+// Setup image zoom functionality
+function setupImageZoom() {
+    const bookImage = document.querySelector('.book-image');
+    if (!bookImage) return;
+    
+    // Create zoom overlay
+    const zoomOverlay = document.createElement('div');
+    zoomOverlay.className = 'zoom-overlay';
+    zoomOverlay.innerHTML = `
+        <div class="zoom-container">
+            <img src="${bookImage.src}" alt="${bookImage.alt}" class="zoomed-image">
+            <button class="close-zoom">&times;</button>
+        </div>
+    `;
+    document.body.appendChild(zoomOverlay);
+    
+    // Open zoom on image click
+    bookImage.addEventListener('click', function() {
+        zoomOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    });
+    
+    // Close zoom on button click
+    zoomOverlay.querySelector('.close-zoom').addEventListener('click', function() {
+        zoomOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+    });
+    
+    // Close zoom on overlay click
+    zoomOverlay.addEventListener('click', function(e) {
+        if (e.target === zoomOverlay) {
+            zoomOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    });
+    
+    // Add necessary styles
+    const style = document.createElement('style');
+    style.textContent = `
+        .book-image {
+            cursor: zoom-in;
+        }
+        .zoom-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+        .zoom-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .zoom-container {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+        }
+        .zoomed-image {
+            max-width: 100%;
+            max-height: 90vh;
+            object-fit: contain;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+        .close-zoom {
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+    `;
+    document.head.appendChild(style);
+}
+
+// Setup character counter for review text
+function setupCharacterCounter() {
+    const commentTextarea = document.getElementById('comment');
+    if (!commentTextarea) return;
+    
+    // Create character counter
+    const counterContainer = document.createElement('div');
+    counterContainer.className = 'character-counter';
+    counterContainer.innerHTML = `
+        <span class="current-count">0</span>/<span class="max-count">500</span> characters
+    `;
+    commentTextarea.parentNode.appendChild(counterContainer);
+    
+    const currentCount = counterContainer.querySelector('.current-count');
+    const maxCount = 500; // You can adjust this value
+    
+    // Update counter on input
+    commentTextarea.addEventListener('input', function() {
+        const count = this.value.length;
+        currentCount.textContent = count;
+        
+        if (count > maxCount) {
+            counterContainer.classList.add('exceeded');
+            this.value = this.value.substring(0, maxCount);
+            currentCount.textContent = maxCount;
+        } else {
+            counterContainer.classList.remove('exceeded');
+        }
+    });
+    
+    // Add necessary styles
+    const style = document.createElement('style');
+    style.textContent = `
+        .character-counter {
+            text-align: right;
+            font-size: 0.8rem;
+            color: #6c757d;
+            margin-top: 0.25rem;
+        }
+        .character-counter.exceeded {
+            color: #dc3545;
+        }
+    `;
+    document.head.appendChild(style);
+}
+</script>
+
+
+{% endblock %}

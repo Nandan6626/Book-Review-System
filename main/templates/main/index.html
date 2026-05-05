@@ -1,0 +1,166 @@
+{% extends 'main/base.html' %}
+{% block content %}
+
+<!-- Hero Section -->
+<div class="hero-section text-center mb-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <div class="hero-content">
+          <h1 class="hero-title mb-4">Discover Amazing Books</h1>
+          <p class="hero-subtitle mb-4">Explore our curated collection of books with detailed reviews, ratings, and recommendations from fellow readers.</p>
+          <a href="{% url 'main:add_movies' %}" class="btn btn-primary btn-lg">
+            <i class="fas fa-plus me-2"></i>Add New Book
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+               alt="Books Collection" class="img-fluid rounded">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Search and Filter Section -->
+<div class="container mb-5">
+  <div class="row">
+    <div class="col-md-8">
+      <form method="GET" class="search-form">
+        <div class="input-group">
+          <span class="input-group-text">
+            <i class="fas fa-search search-icon"></i>
+          </span>
+          <input type="text" name="title" class="form-control search-input" 
+                 placeholder="Search books by title, author, or genre..." 
+                 value="{{ request.GET.title }}">
+        </div>
+      </form>
+    </div>
+    <div class="col-md-4">
+      <div class="d-flex gap-2">
+        <select name="genre" class="form-select" onchange="this.form.submit()">
+          <option value="">All Genres</option>
+          <option value="Fiction" {% if request.GET.genre == 'Fiction' %}selected{% endif %}>Fiction</option>
+          <option value="Non-Fiction" {% if request.GET.genre == 'Non-Fiction' %}selected{% endif %}>Non-Fiction</option>
+          <option value="Mystery" {% if request.GET.genre == 'Mystery' %}selected{% endif %}>Mystery</option>
+          <option value="Romance" {% if request.GET.genre == 'Romance' %}selected{% endif %}>Romance</option>
+          <option value="Science Fiction" {% if request.GET.genre == 'Science Fiction' %}selected{% endif %}>Science Fiction</option>
+          <option value="Fantasy" {% if request.GET.genre == 'Fantasy' %}selected{% endif %}>Fantasy</option>
+          <option value="Biography" {% if request.GET.genre == 'Biography' %}selected{% endif %}>Biography</option>
+          <option value="History" {% if request.GET.genre == 'History' %}selected{% endif %}>History</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Books Grid -->
+<div class="container">
+  {% if movies %}
+    <div class="row">
+      {% for movie in movies %}
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+          <div class="card h-100 hover-lift">
+            {% if movie.image %}
+              <img src="{{ movie.image.url }}" class="card-img-top" alt="{{ movie.name }}" style="height: 300px; object-fit: cover;">
+            {% else %}
+              <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 300px;">
+                <i class="fas fa-book fa-3x text-muted"></i>
+              </div>
+            {% endif %}
+            
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">{{ movie.name }}</h5>
+              <p class="card-text text-muted mb-2">
+                <i class="fas fa-user me-1"></i>{{ movie.author }}
+              </p>
+              {% if movie.imdb %}
+                <p class="card-text text-muted mb-2">
+                  <i class="fas fa-barcode me-1"></i>ISBN: {{ movie.imdb }}
+                </p>
+              {% endif %}
+              {% if movie.genres %}
+                <p class="card-text">
+                  <span class="badge bg-primary me-1">{{ movie.genres }}</span>
+                </p>
+              {% endif %}
+              {% if movie.averageRating > 0 %}
+                <p class="card-text text-muted mb-2">
+                  <i class="fas fa-star me-1"></i>Rating: {{ movie.averageRating }}/10
+                </p>
+              {% endif %}
+              
+              <div class="mt-auto">
+                <a href="{% url 'main:detail' movie.id %}" class="btn btn-outline-primary btn-sm w-100 mb-2">
+                  <i class="fas fa-eye me-1"></i>View Details
+                </a>
+                {% if movie.amazon_link %}
+                  <a href="{{ movie.amazon_link }}" target="_blank" class="btn btn-outline-secondary btn-sm w-100 mb-2">
+                    <i class="fab fa-amazon me-1"></i>Buy on Amazon
+                  </a>
+                {% endif %}
+                {% if movie.audiobook_link %}
+                  <a href="{{ movie.audiobook_link }}" target="_blank" class="btn btn-outline-success btn-sm w-100">
+                    <i class="fas fa-headphones me-1"></i>Audiobook
+                  </a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="text-center py-5">
+      <div class="mb-4">
+        <i class="fas fa-book-open fa-4x text-muted"></i>
+      </div>
+      <h3 class="mb-3">No Books Found</h3>
+      <p class="text-muted mb-4">We couldn't find any books matching your search criteria.</p>
+      <a href="{% url 'main:add_movies' %}" class="btn btn-primary">
+        <i class="fas fa-plus me-2"></i>Add the First Book
+      </a>
+    </div>
+  {% endif %}
+</div>
+
+<!-- Back to Top Button -->
+<button class="back-to-top" id="backToTop" title="Back to top">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+// Back to top functionality
+document.addEventListener('DOMContentLoaded', function() {
+  const backToTopButton = document.getElementById('backToTop');
+  
+  window.addEventListener('scroll', function() {
+    if (window.pageYOffset > 300) {
+      backToTopButton.classList.add('show');
+    } else {
+      backToTopButton.classList.remove('show');
+    }
+  });
+  
+  backToTopButton.addEventListener('click', function() {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+});
+
+// Add fade-in animation to cards
+document.addEventListener('DOMContentLoaded', function() {
+  const cards = document.querySelectorAll('.card');
+  cards.forEach((card, index) => {
+    card.style.animationDelay = `${index * 0.1}s`;
+    card.classList.add('fade-in');
+  });
+});
+</script>
+
+{% endblock %}

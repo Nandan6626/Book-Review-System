@@ -1,0 +1,498 @@
+{% extends 'main/base.html'  %}
+
+{% block content %}
+<style>
+  /* Global Styles */
+  body {
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+    background-color: #f8f9fa;
+    line-height: 1.6;
+  }
+  
+  /* Hero Section Styling */
+  .hero {
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    color: white;
+    padding: 3rem 0;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-bottom: 5px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  .hero h1 {
+    font-weight: 700;
+    margin-bottom: 1rem;
+    letter-spacing: -0.5px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+  }
+  
+  .hero .lead {
+    font-weight: 300;
+    font-size: 1.2rem;
+    opacity: 0.9;
+  }
+  
+  /* Container Border */
+  .container {
+    position: relative;
+  }
+  
+  /* Card Styling with Borders */
+  .card {
+    border: none;
+    transition: all 0.3s ease;
+    margin-bottom: 3rem;
+    border-radius: 8px !important;
+    border: 1px solid #e0e0e0;
+    position: relative;
+  }
+  
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    right: -1px;
+    height: 6px;
+    background: linear-gradient(90deg, #2575fc, #6a11cb);
+    border-radius: 8px 8px 0 0;
+  }
+  
+  .card-body {
+    padding: 2.5rem;
+    border-radius: 0 0 8px 8px;
+  }
+  
+  /* Form Styling with Borders */
+  .add-book-form {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 1rem;
+    border-radius: 6px;
+  }
+  
+  .form-section {
+    background: #fff;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  
+  .form-section h3 {
+    color: #2575fc;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e0e0e0;
+  }
+  
+  .form-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -0.5rem;
+  }
+  
+  .form-group {
+    flex: 1;
+    min-width: 250px;
+    margin: 0 0.5rem 1rem 0.5rem;
+  }
+  
+  .form-group.full-width {
+    flex: 1 1 100%;
+  }
+  
+  .add-book-form p {
+    margin-bottom: 1.5rem;
+    position: relative;
+    padding-bottom: 0.5rem;
+  }
+  
+  .add-book-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #495057;
+    font-size: 0.95rem;
+    border-left: 3px solid #2575fc;
+    padding-left: 10px;
+  }
+  
+  .add-book-form input[type="text"],
+  .add-book-form input[type="url"],
+  .add-book-form input[type="number"],
+  .add-book-form input[type="email"],
+  .add-book-form input[type="date"],
+  .add-book-form select,
+  .add-book-form textarea {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1rem;
+    border: 2px solid #ced4da;
+    border-radius: 4px;
+    transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    background-color: #fff;
+  }
+  
+  .add-book-form input:focus,
+  .add-book-form select:focus,
+  .add-book-form textarea:focus {
+    border-color: #2575fc;
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(37, 117, 252, 0.25);
+  }
+  
+  /* Submit Button with Border */
+  .btn-primary {
+    background-color: #2575fc;
+    border: 2px solid #2575fc;
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+    border-radius: 4px;
+    box-shadow: 0 4px 6px rgba(37, 117, 252, 0.2);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .btn-primary:hover {
+    background-color: #1a66e0;
+    border-color: #1a66e0;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(37, 117, 252, 0.3);
+  }
+  
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+  
+  /* Success Message with Border */
+  .success-message {
+    color: #28a745;
+    padding: 2rem;
+    font-weight: 600;
+    animation: fadeIn 1s;
+    border: 2px solid #28a745;
+    border-radius: 6px;
+    background-color: rgba(40, 167, 69, 0.1);
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .card-body {
+      padding: 1.5rem;
+    }
+    
+    .add-book-form {
+      max-width: 100%;
+    }
+    
+    .hero h1 {
+      font-size: 2rem;
+    }
+    
+    .form-row {
+      flex-direction: column;
+    }
+    
+    .form-group {
+      min-width: 100%;
+    }
+  }
+  
+  /* Help text styling */
+  .help-text {
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-top: 0.25rem;
+    padding-left: 13px;
+    border-left: 1px dashed #ced4da;
+  }
+  
+  /* Error message styling */
+  .error-message {
+    color: #dc3545;
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+    padding: 0.5rem;
+    border: 1px solid #dc3545;
+    border-radius: 4px;
+    background-color: rgba(220, 53, 69, 0.05);
+  }
+  
+  /* File input styling */
+  input[type="file"] {
+    padding: 0.5rem 0;
+    border: 1px dashed #ced4da;
+    border-radius: 4px;
+    padding: 10px;
+    width: 100%;
+    background-color: #f8f9fa;
+  }
+  
+  /* Custom file upload button */
+  .custom-file-upload {
+    border: 2px solid #ced4da;
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+  }
+  
+  .custom-file-upload:hover {
+    background-color: #e9ecef;
+    border-color: #2575fc;
+  }
+  
+  /* Required field indicator */
+  .required::after {
+    content: " *";
+    color: #dc3545;
+  }
+  
+  /* Form validation styles */
+  .is-invalid {
+    border-color: #dc3545 !important;
+  }
+  
+  .invalid-feedback {
+    display: block;
+    color: #dc3545;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+  }
+</style>
+
+<!-- Hero Section for Add Book Page -->
+<section class="hero text-center py-5">
+  <div class="container">
+    <h1 class="display-4 font-weight-bold">{{ controller }}</h1>
+    <p class="lead text-muted">Share your favorite book with the community</p>
+  </div>
+</section>
+
+<!-- Main Content Section -->
+<section class="container py-5">
+  <div class="card shadow-lg" style="border-radius: 0;">
+    <div class="card-body">
+      <center>
+        {% if submitted %}
+          <h3 class="success-message">Your Book was Submitted Successfully!!!</h3>
+        {% else %}
+          <form action="" method="POST" class="add-book-form" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <!-- Basic Information Section -->
+            <div class="form-section">
+              <h3><i class="fas fa-book"></i> Basic Information</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="{{ form.name.id_for_label }}" class="required">Book Title</label>
+                  {{ form.name }}
+                  {% if form.name.errors %}
+                    <div class="invalid-feedback">{{ form.name.errors.0 }}</div>
+                  {% endif %}
+                </div>
+                <div class="form-group">
+                  <label for="{{ form.author.id_for_label }}" class="required">Author</label>
+                  {{ form.author }}
+                  {% if form.author.errors %}
+                    <div class="invalid-feedback">{{ form.author.errors.0 }}</div>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="{{ form.isbn.id_for_label }}">ISBN</label>
+                  {{ form.isbn }}
+                  {% if form.isbn.errors %}
+                    <div class="invalid-feedback">{{ form.isbn.errors.0 }}</div>
+                  {% endif %}
+                </div>
+                <div class="form-group">
+                  <label for="{{ form.publisher.id_for_label }}">Publisher</label>
+                  {{ form.publisher }}
+                  {% if form.publisher.errors %}
+                    <div class="invalid-feedback">{{ form.publisher.errors.0 }}</div>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+
+            <!-- Publication Details Section -->
+            <div class="form-section">
+              <h3><i class="fas fa-calendar-alt"></i> Publication Details</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="{{ form.publication_date.id_for_label }}">Publication Date</label>
+                  {{ form.publication_date }}
+                  {% if form.publication_date.errors %}
+                    <div class="invalid-feedback">{{ form.publication_date.errors.0 }}</div>
+                  {% endif %}
+                </div>
+                <div class="form-group">
+                  <label for="{{ form.language.id_for_label }}">Language</label>
+                  {{ form.language }}
+                  {% if form.language.errors %}
+                    <div class="invalid-feedback">{{ form.language.errors.0 }}</div>
+                  {% endif %}
+                </div>
+                <div class="form-group">
+                  <label for="{{ form.pages.id_for_label }}">Number of Pages</label>
+                  {{ form.pages }}
+                  {% if form.pages.errors %}
+                    <div class="invalid-feedback">{{ form.pages.errors.0 }}</div>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+
+            <!-- Category Section -->
+            <div class="form-section">
+              <h3><i class="fas fa-tags"></i> Category & Description</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="{{ form.genres.id_for_label }}">Genres</label>
+                  {{ form.genres }}
+                  {% if form.genres.errors %}
+                    <div class="invalid-feedback">{{ form.genres.errors.0 }}</div>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group full-width">
+                  <label for="{{ form.description.id_for_label }}">Description</label>
+                  {{ form.description }}
+                  {% if form.description.errors %}
+                    <div class="invalid-feedback">{{ form.description.errors.0 }}</div>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+
+            <!-- Links Section -->
+            <div class="form-section">
+              <h3><i class="fas fa-link"></i> External Links</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="{{ form.amazon_link.id_for_label }}">Amazon Link</label>
+                  {{ form.amazon_link }}
+                  {% if form.amazon_link.errors %}
+                    <div class="invalid-feedback">{{ form.amazon_link.errors.0 }}</div>
+                  {% endif %}
+                </div>
+                <div class="form-group">
+                  <label for="{{ form.audiobook_link.id_for_label }}">Audiobook Link</label>
+                  {{ form.audiobook_link }}
+                  {% if form.audiobook_link.errors %}
+                    <div class="invalid-feedback">{{ form.audiobook_link.errors.0 }}</div>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+
+            <!-- Files Section -->
+            <div class="form-section">
+              <h3><i class="fas fa-file-upload"></i> Files</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="{{ form.image.id_for_label }}">Book Cover Image</label>
+                  {{ form.image }}
+                  {% if form.image.errors %}
+                    <div class="invalid-feedback">{{ form.image.errors.0 }}</div>
+                  {% endif %}
+                </div>
+                <div class="form-group">
+                  <label for="{{ form.pdf_file.id_for_label }}">PDF File</label>
+                  {{ form.pdf_file }}
+                  {% if form.pdf_file.errors %}
+                    <div class="invalid-feedback">{{ form.pdf_file.errors.0 }}</div>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+
+            <input type="submit" value="{{ controller }}" class="btn btn-primary btn-lg">
+          </form>
+        {% endif %}
+      </center>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Form validation
+  const form = document.querySelector('.add-book-form');
+  if (form) {
+    form.addEventListener('submit', function(e) {
+      const requiredFields = form.querySelectorAll('.required');
+      let isValid = true;
+      
+      requiredFields.forEach(field => {
+        const input = form.querySelector(`[for="${field.getAttribute('for')}"]`).nextElementSibling;
+        if (!input.value.trim()) {
+          input.classList.add('is-invalid');
+          isValid = false;
+        } else {
+          input.classList.remove('is-invalid');
+        }
+      });
+      
+      if (!isValid) {
+        e.preventDefault();
+        alert('Please fill in all required fields.');
+      }
+    });
+  }
+  
+  // File input styling
+  const fileInputs = document.querySelectorAll('input[type="file"]');
+  fileInputs.forEach(input => {
+    input.addEventListener('change', function() {
+      const fileName = this.files[0]?.name || 'No file chosen';
+      const label = this.previousElementSibling;
+      if (label && label.tagName === 'LABEL') {
+        label.textContent = fileName;
+      }
+    });
+  });
+  
+  // Auto-save form data to localStorage
+  const formInputs = form?.querySelectorAll('input, textarea, select');
+  if (formInputs) {
+    formInputs.forEach(input => {
+      const savedValue = localStorage.getItem(`book_form_${input.name}`);
+      if (savedValue && !input.value) {
+        input.value = savedValue;
+      }
+      
+      input.addEventListener('input', function() {
+        localStorage.setItem(`book_form_${this.name}`, this.value);
+      });
+    });
+  }
+  
+  // Clear localStorage on successful submission
+  if (document.querySelector('.success-message')) {
+    Object.keys(localStorage).forEach(key => {
+      if (key.startsWith('book_form_')) {
+        localStorage.removeItem(key);
+      }
+    });
+  }
+});
+</script>
+
+{% endblock %}

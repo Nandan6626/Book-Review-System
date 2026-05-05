@@ -1,0 +1,104 @@
+Django Book Review System
+
+Description:
+A web application where users can share reviews on books, rate them, and explore recommendations based on user interests.
+
+Features:
+
+User authentication (login/logout/registration)
+
+Add and manage book entries with metadata (title, author, genre, cover image, etc.)
+
+Write and manage reviews and ratings
+
+Search and filter books by title, author, or genre
+
+Display top-rated and most-reviewed books
+
+Personalized review dashboard
+
+---
+
+Abstract
+
+A robust and interactive book review web platform built using Django. Users can:
+
+Discover books and see what others are reading
+
+Submit their own book reviews and ratings
+
+Get personalized suggestions based on genres and reviews
+
+Manage their profile and review history
+---
+
+Features
+
+📚 Book details and cover image display
+
+✍ User-written book reviews and star ratings
+
+🔍 Search and filter books by title
+
+👤 User authentication and profile management
+
+🖼 Upload and manage book cover images by admin
+
+
+---
+Tech Stack
+
+Backend
+
+Django 4.2.10 - Core web framework
+
+PostgreSQL - Production database (SQLite for development)
+
+Gunicorn - WSGI HTTP server for deployment
+
+django-allauth - User authentication and social login
+
+Pillow - Image handling book covers
+
+
+Frontend
+
+HTML5/CSS3
+
+JavaScript (ES6+)
+
+Bootstrap 5
+
+Custom CSS (style.css)
+
+Interactive elements (script.js)
+
+
+Deployment Tools
+
+WhiteNoise - Static file serving
+
+Waitress - WSGI production server
+
+---
+
+Setup
+
+# Clone repository
+git clone https://github.com/yourusername/django-book-review-system.git
+cd django-book-review-system
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Run migrations
+python manage.py migrate
+
+# Create superuser
+python manage.py createsuperuser
+
+# Start development server
+python manage.py runserver
+
+
+---
